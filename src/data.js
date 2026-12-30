@@ -4,13 +4,13 @@
 const IMG = (name) => `/images/${name}.jpg`
 
 // --- Residences -------------------------------------------------------------
-// Unit mix, areas and sales status follow the sales price list (Nov 2026).
-// area = total (sales) area; net = measured net internal area from the
-// architect's plans E.05–E.07 (14.10.2026). Prices stay off the site.
+// Unit mix, areas and sales status follow the price list, sheet "Bảng hàng cập
+// nhật ngày 13/11/2026"; units marked green there are sold.
+// area = total (sales) area as listed, shown rounded by areaLabel(); net =
+// measured net internal area. Prices and buyers stay off the site.
 // status: 'available' | 'reserved' | 'sold'
 const SOLD = 'sold'
 const AVAILABLE = 'available'
-const RESERVED = 'reserved'
 
 // Floors 1-3 share an identical typical layout (five residences each);
 // x05 is a studio (living room with a sleeping alcove).
@@ -24,8 +24,8 @@ const typicalFloor = (floor, [s1, s2, s3, s4, s5]) => [
 
 export const units = [
   // Ground floor
-  { code: 'SH-01', floor: 'G', type: 'retail', bed: 0, bath: 0, area: 89.95, name: 'Shophouse 01', status: RESERVED },
-  { code: 'SH-02', floor: 'G', type: 'retail', bed: 0, bath: 0, area: 57.03, name: 'Shophouse 02', status: RESERVED },
+  { code: 'SH-01', floor: 'G', type: 'retail', bed: 0, bath: 0, area: 89.95, name: 'Shophouse 01', status: SOLD },
+  { code: 'SH-02', floor: 'G', type: 'retail', bed: 0, bath: 0, area: 57.03, name: 'Shophouse 02', status: SOLD },
   { code: 'G04', floor: 'G', type: 'residence', bed: 1, bath: 1, net: 51.79, area: 56.969, status: SOLD },
   // G05's total area is written exactly as on the price list ("45/53")
   { code: 'G05', floor: 'G', type: 'residence', bed: 1, bath: 1, area: '45/53', status: SOLD },
@@ -40,6 +40,9 @@ export const units = [
   { code: '404', floor: 4, type: 'duplex', bed: 2, bath: 1.5, net: 78.9, area: 86.79, status: AVAILABLE },
   { code: '405', floor: 4, type: 'duplex', bed: 3, bath: 2.5, net: 76.7, area: 84.37, status: AVAILABLE },
 ]
+
+// Total area in whole m²; G05's "45/53" is not a single number, so it stays as listed
+export const areaLabel = (u) => (typeof u.area === 'number' ? Math.round(u.area) : u.area)
 
 // Layout label helper: e.g. "2 Bed · 1.5 Bath", "Studio · 1 Bath"
 export const layoutLabel = (u, bedWord, bathWord, retailWord) => {

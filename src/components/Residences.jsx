@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { useLang } from '../i18n.jsx'
-import { units, layoutLabel } from '../data.js'
+import { units, layoutLabel, areaLabel } from '../data.js'
 import Reveal from './Reveal.jsx'
 
 const FILTERS = [
@@ -183,7 +183,7 @@ export default function Residences() {
                                   <span className="dash">&mdash;</span>
                                 ) : (
                                   <span className="c-area">
-                                    {u.area}
+                                    {areaLabel(u)}
                                     <span className="u">m&sup2;</span>
                                   </span>
                                 )}
